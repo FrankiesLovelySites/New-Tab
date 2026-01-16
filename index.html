@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            overflow: hidden; /* Prevents scrollbars when items fall */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: white;
+        }
+
+        /* Top Nav Simulation */
+        nav {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px;
+            box-sizing: border-box;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: rgba(0,0,0,0.87);
+            font-size: 13px;
+        }
+
+        /* Main Content */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 100px;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 90px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            user-select: none;
+        }
+
+        .logo span:nth-child(1) { color: #4285F4; }
+        .logo span:nth-child(2) { color: #EA4335; }
+        .logo span:nth-child(3) { color: #FBBC05; }
+        .logo span:nth-child(4) { color: #4285F4; }
+        .logo span:nth-child(5) { color: #34A853; }
+        .logo span:nth-child(6) { color: #EA4335; }
+
+        .search-box {
+            width: 580px;
+            height: 44px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            transition: box-shadow 0.2s;
+            margin-bottom: 30px;
+        }
+
+        .search-box:hover {
+            box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+            border-color: rgba(223,225,229,0);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background-color: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-size: 14px;
+            padding: 10px 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            border: 1px solid #dadce0;
+            color: #202124;
+        }
+
+        /* The "Falling" Class */
+        .fall {
+            position: absolute !important;
+            pointer-events: none; /* Stops clicking it again while falling */
+            transition: transform 0.8s cubic-bezier(0.47, 0, 0.745, 0.715);
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="clickable">Gmail</a>
+        <a href="#" class="clickable">Images</a>
+        <div style="width: 32px; height: 32px; background: #5f6368; border-radius: 50%;" class="clickable"></div>
+    </nav>
+
+    <div class="main-container">
+        <div class="logo clickable">
+            <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+        </div>
+
+        <div class="search-box clickable">
+            <svg focusable="false" height="20" viewBox="0 0 24 24" width="20" style="fill: #9aa0a6;"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
+        </div>
+
+        <div class="buttons">
+            <button class="btn clickable">Google Search</button>
+            <button class="btn clickable">I'm Feeling Lucky</button>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.clickable').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Get current position before switching to absolute
+                const rect = this.getBoundingClientRect();
+                const startTop = rect.top;
+                const startLeft = rect.left;
+                const width = rect.width;
+
+                // Set initial properties to keep it in the same spot
+                this.style.width = width + 'px';
+                this.style.left = startLeft + 'px';
+                this.style.top = startTop + 'px';
+                this.classList.add('fall');
+
+                // Trigger the fall to the bottom
+                // We use setTimeout to allow the browser to register the initial position first
+                setTimeout(() => {
+                    const windowHeight = window.innerHeight;
+                    const finalPos = windowHeight - rect.height;
+                    
+                    // Add a little random rotation for a "broken" effect
+                    const randomRotation = Math.floor(Math.random() * 40) - 20;
+                    
+                    this.style.transform = `translateY(${windowHeight - startTop - rect.height}px) rotate(${randomRotation}deg)`;
+                }, 10);
+            });
+        });
+    </script>
+</body>
+</html>
